@@ -1015,8 +1015,8 @@ main [id] { scroll-margin-top: 24px; }
   .toc ul { columns: 1; }
 }
 
-/* below 380 px: lockup B (wrapped) on the first row, the Menu on the second */
-@media (max-width: 379.98px) {
+/* below 400 px: lockup B (wrapped) on the first row, the Menu on the second */
+@media (max-width: 399.98px) {
   .home-link { margin-right: 0; }
   .menu { grid-area: 2 / 1 / 3 / 3; }
   .menu > summary { margin: 0 0 12px; }
