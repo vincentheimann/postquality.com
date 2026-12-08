@@ -7,7 +7,8 @@ figures) and asserts that the three copies carry the same values: the documentat
 (docs.md, the <details id="cost"> element), the home page's "Your own AI bill" item (index.html) and the plugin's
 readme.txt FAQ entry. Prints NO PROBLEMS and exits 0, or one line per difference and exits 1.
 
-Defaults assume the two clones side by side: ../post-quality-manager/ holds the plugin repository.
+Defaults assume the two clones side by side: ../postquality-plugin/ holds the plugin repository, with its
+readme at postquality/readme.txt.
 Standard library only; Jekyll does not publish _tools/.
 """
 import argparse
@@ -17,11 +18,11 @@ from pathlib import Path
 
 sys.stdout.reconfigure(encoding="utf-8")
 SITE = Path(__file__).resolve().parents[1]
-PLUGIN = SITE.parent / "post-quality-manager"
+PLUGIN = SITE.parent / "postquality-plugin"
 
 ap = argparse.ArgumentParser()
 ap.add_argument("--source", default=PLUGIN / "docs" / "cost-example.md")
-ap.add_argument("--readme", default=PLUGIN / "post-quality-manager" / "readme.txt")
+ap.add_argument("--readme", default=PLUGIN / "postquality" / "readme.txt")
 ap.add_argument("--docs", default=SITE / "docs.md")
 ap.add_argument("--index", default=SITE / "index.html")
 args = ap.parse_args()
