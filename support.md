@@ -1,7 +1,7 @@
 ---
 layout: page
 title: Support policy
-description: Where to ask about Post Quality Manager, Free or Pro, what to include in your email, and how to report a security problem.
+description: Where to ask about PostQuality Content Review Manager, Free or Pro, what to include in your email, and how to report a security problem.
 permalink: /support/
 ---
 
@@ -9,7 +9,7 @@ _Last updated 2026-11-11. Published at https://postquality.com/support._
 
 ## Free plugin
 
-Download the free version from the [latest release on GitHub](https://github.com/vincentheimann/postquality-plugin/releases/latest) and install it in WordPress under Plugins → Add New Plugin → Upload Plugin. It is not in the WordPress.org plugin directory yet; [leave your email](mailto:hello@postquality.com?subject=Tell%20me%20when%20Post%20Quality%20Manager%20is%20available) and you will hear once, when it is listed there.
+Download the free version from the [latest release on GitHub](https://github.com/vincentheimann/postquality-plugin/releases/latest) and install it in WordPress under Plugins → Add New Plugin → Upload Plugin. It is not in the WordPress.org plugin directory yet; [leave your email](mailto:hello@postquality.com?subject=Tell%20me%20when%20PostQuality%20Content%20Review%20Manager%20is%20available) and you will hear once, when it is listed there.
 
 Until the plugin is listed in the WordPress.org plugin directory, questions about the free plugin go to hello@postquality.com; once it is listed, they go to its support forum there. Bug reports and feature requests can also go to [GitHub issues](https://github.com/vincentheimann/postquality-plugin/issues/new/choose). They are answered on a best-effort basis; confirmed bugs are fixed in a following release.
 

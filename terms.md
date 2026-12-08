@@ -1,15 +1,15 @@
 ---
 layout: page
 title: Terms of service
-description: "The terms for Post Quality Manager and its Pro license: what you buy, sites and renewal, refunds and when a license ends."
+description: "The terms for PostQuality Content Review Manager and its Pro license: what you buy, sites and renewal, refunds and when a license ends."
 permalink: /terms/
 ---
 
-_Vincent Heimann, acting as a private person. Last updated 2026-10-23. Published at https://postquality.com/terms; questions to hello@postquality.com._
+_Vincent Heimann, acting as a private person. Last updated 2026-12-07. Published at https://postquality.com/terms; questions to hello@postquality.com._
 
 ## 1. What you buy
 
-Post Quality Manager is free software under the GNU General Public License, version 2 or later. You may use, copy, change and redistribute the code under that license, with or without a Pro license.
+PostQuality Content Review Manager is free software under the GNU General Public License, version 2 or later. You may use, copy, change and redistribute the code under that license, with or without a Pro license.
 
 A **Pro license** does not buy the code. It buys, for one year, for the number of sites in the pack you chose:
 
