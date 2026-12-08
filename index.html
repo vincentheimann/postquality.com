@@ -1,14 +1,14 @@
 ---
 layout: default
-title: Post Quality Manager
-description: Post Quality Manager is a WordPress plugin that scores every post with AI, inside WP Admin, and ranks what to fix next.
+title: PostQuality Content Review Manager
+description: PostQuality Content Review Manager is a WordPress plugin that scores every post with AI, inside WP Admin, and ranks what to fix next.
 ---
 {%- capture interest -%}{% include interest-href.html from="the home page" %}{%- endcapture -%}
 <div class="hero on-dark">
   <div class="wrap">
     <p class="eyebrow">AI content reviews for WordPress</p>
     <h1><span class="l">Score every post.</span> <span class="l">Know what to <span class="hl">fix next</span>.</span></h1>
-    <p class="lead">As a blog grows, older posts quietly fall behind your best work. Post Quality Manager scores every post with AI, inside WP Admin, and ranks what to fix next.</p>
+    <p class="lead">As a blog grows, older posts quietly fall behind your best work. PostQuality Content Review Manager scores every post with AI, inside WP Admin, and ranks what to fix next.</p>
 {%- if site.launched %}
     <p class="req-line"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-info"/></svg><span>You need your own n8n and an Anthropic API key, each paid separately. <a href="#need">What you need →</a></span></p>
     <div class="actions">
@@ -38,7 +38,7 @@ description: Post Quality Manager is a WordPress plugin that scores every post w
 
 <div class="hero-shot">
   <div class="wrap">
-    {% include screenshot.html variant="hero" priority=true src="dashboard" width="2048" height="1488" phone="dashboard-phone" phone_width="800" phone_height="1114" alt="The Post Quality Dashboard in WP Admin: average score 68; 3 posts in Major revision, 7 in Needs revision, 4 not analyzed, 12 ready to ship; a Fix next list led by a post scored 34." caption="The Dashboard in WP Admin. Demo posts, fictional scores." %}
+    {% include screenshot.html variant="hero" priority=true src="dashboard" width="2048" height="1488" phone="dashboard-phone" phone_width="800" phone_height="1114" alt="The PostQuality Dashboard in WP Admin: average score 68; 3 posts in Major revision, 7 in Needs revision, 4 not analyzed, 12 ready to ship; a Fix next list led by a post scored 34." caption="The Dashboard in WP Admin. Demo posts, fictional scores." %}
   </div>
 </div>
 
@@ -61,7 +61,7 @@ description: Post Quality Manager is a WordPress plugin that scores every post w
 <section class="section" id="need" aria-labelledby="need-h">
   <div class="wrap">
     <h2 id="need-h"><span class="kicker">Before you install</span> What you need</h2>
-    <p class="section-lead">Post Quality runs on your own accounts, so you hold the keys. Check these three first.</p>
+    <p class="section-lead">PostQuality runs on your own accounts, so you hold the keys. Check these three first.</p>
     <ul class="need" role="list">
       <li class="need-item">
         <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-workflow"/></svg>
@@ -121,7 +121,7 @@ description: Post Quality Manager is a WordPress plugin that scores every post w
       </li>
     </ol>
     <div class="how-shot">
-      {% include screenshot.html src="setup" width="1440" height="713" phone="setup-phone" phone_width="800" phone_height="1386" alt="The Post Quality setup guide at step 2 of 5, Set up the workflow, its five steps listed beside it: Connect your n8n, Set up the workflow, Run your first review, Choose your Blog Profile, Set your Editorial Standards. The Anthropic API key field is empty." caption="The setup guide's second step: your Anthropic API key. The first asks for your n8n address and an n8n API key." %}
+      {% include screenshot.html src="setup" width="1440" height="713" phone="setup-phone" phone_width="800" phone_height="1386" alt="The PostQuality setup guide at step 2 of 5, Set up the workflow, its five steps listed beside it: Connect your n8n, Set up the workflow, Run your first review, Choose your Blog Profile, Set your Editorial Standards. The Anthropic API key field is empty." caption="The setup guide's second step: your Anthropic API key. The first asks for your n8n address and an n8n API key." %}
     </div>
     <ol class="flow" role="list" aria-label="Where your content goes">
       <li><span class="flow-node flow-end">Your site</span></li>

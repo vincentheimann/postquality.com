@@ -227,8 +227,9 @@ a:hover { text-decoration-thickness: 2px; }
   gap: var(--lk-gap);
   font-size: calc(var(--t) * .63);
   line-height: 1;
-  white-space: nowrap;
 }
+.lockup .name, .lockup .manager { white-space: nowrap; }  /* B wraps only between its two parts */
+.lockup-text { line-height: 1.2; }  /* two lines get room; one line looks the same */
 .lockup-t32 { --t: 32px; --lk-gap: 12px; }
 .lockup-t20 { --t: 20px; --lk-gap: 8px; }
 .lockup-tile { display: block; width: var(--t); height: var(--t); flex: none; }
@@ -934,7 +935,7 @@ main [id] { scroll-margin-top: 24px; }
   .menu { display: block; }
   /* lockup and Menu share the first row; the open panel spans the row underneath, in flow */
   .header-row { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: start; }
-  .home-link { grid-area: 1 / 1 / 2 / 2; justify-self: start; }
+  .home-link { grid-area: 1 / 1 / 2 / 2; justify-self: start; margin-right: 112px; }  /* clear of the Menu button (100 px) */
   .menu { grid-area: 1 / 1 / 2 / 3; pointer-events: none; }
   .menu > summary, .menu-panel { pointer-events: auto; }
   .pillars { grid-template-columns: minmax(0, 1fr); gap: 40px; }
@@ -1014,8 +1015,9 @@ main [id] { scroll-margin-top: 24px; }
   .toc ul { columns: 1; }
 }
 
-/* below the 360 px design target: lockup B on the first line, the Menu on the second */
-@media (max-width: 359.98px) {
+/* below 400 px: lockup B (wrapped) on the first row, the Menu on the second */
+@media (max-width: 399.98px) {
+  .home-link { margin-right: 0; }
   .menu { grid-area: 2 / 1 / 3 / 3; }
   .menu > summary { margin: 0 0 12px; }
 }

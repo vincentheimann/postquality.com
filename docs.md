@@ -1,11 +1,11 @@
 ---
 layout: page
 title: Documentation
-description: How to set up and use Post Quality Manager, from what it needs to upgrading to Pro.
+description: How to set up and use PostQuality Content Review Manager, from what it needs to upgrading to Pro.
 permalink: /docs/
 ---
 
-How to set up and use Post Quality Manager, from what it needs to upgrading to Pro.
+How to set up and use PostQuality Content Review Manager, from what it needs to upgrading to Pro.
 
 <nav class="toc" aria-labelledby="toc-title">
 <p class="toc-title" id="toc-title">On this page</p>
@@ -29,7 +29,7 @@ How to set up and use Post Quality Manager, from what it needs to upgrading to P
 
 ## Getting n8n {#getting-n8n}
 
-Post Quality runs its reviews in an n8n you host yourself, on a server your site can reach and that can reach your site back. n8n's own guide covers installing and running it: [Self-hosting n8n (docs.n8n.io)](https://docs.n8n.io/hosting/).
+PostQuality runs its reviews in an n8n you host yourself, on a server your site can reach and that can reach your site back. n8n's own guide covers installing and running it: [Self-hosting n8n (docs.n8n.io)](https://docs.n8n.io/hosting/).
 
 ## Getting started {#getting-started}
 
@@ -46,12 +46,12 @@ Post Quality runs its reviews in an n8n you host yourself, on a server your site
 </div>
 {%- endif %}
 
-Once it is installed and active, open **Post Quality → n8n Workflow** and click **Set up n8n**, or follow the welcome notice's **Set up the workflow** link. The setup guide asks for three values:
+Once it is installed and active, open **PostQuality → n8n Workflow** and click **Set up n8n**, or follow the welcome notice's **Set up the workflow** link. The setup guide asks for three values:
 
 - **Connect your n8n:** your n8n address and an n8n API key.
 - **Set up the workflow:** your Anthropic API key. The plugin checks it once with Anthropic and writes it into an n8n credential; your site never stores it.
 
-{% include screenshot.html src="setup" width="1440" height="713" phone="setup-phone" phone_width="800" phone_height="1386" alt="The Post Quality setup guide at step 2 of 5, Set up the workflow, its five steps listed beside it: Connect your n8n, Set up the workflow, Run your first review, Choose your Blog Profile, Set your Editorial Standards. The Anthropic API key field is empty." caption="The setup guide's second step: your Anthropic API key. The first asks for your n8n address and an n8n API key." %}
+{% include screenshot.html src="setup" width="1440" height="713" phone="setup-phone" phone_width="800" phone_height="1386" alt="The PostQuality setup guide at step 2 of 5, Set up the workflow, its five steps listed beside it: Connect your n8n, Set up the workflow, Run your first review, Choose your Blog Profile, Set your Editorial Standards. The Anthropic API key field is empty." caption="The setup guide's second step: your Anthropic API key. The first asks for your n8n address and an n8n API key." %}
 
 The guide then creates the workflow and its credentials in n8n, publishes the workflow and tests the connection both ways. In its third step, **Run your first review**: pick a published post and click **Run Review**.
 
@@ -116,7 +116,7 @@ The guide then runs your first review.
 <details class="faq">
 <summary>Does it work on Multisite?</summary>
 <div class="faq-a">
-<p>No. Post Quality runs on single sites only.</p>
+<p>No. PostQuality runs on single sites only.</p>
 </div>
 </details>
 <details class="faq">
