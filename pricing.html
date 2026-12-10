@@ -92,7 +92,7 @@ permalink: /pricing/
           <tr><th scope="row">Automated Reviews on a schedule</th><td>{{ mark_no }}</td><td>{{ mark_yes }}</td></tr>
           <tr><th scope="row">Roles tab</th><td>{{ mark_no }}</td><td>{{ mark_yes }}</td></tr>
           <tr><th scope="row">Updates</th><td>{{ mark_yes }}</td><td>{{ mark_yes }}</td></tr>
-          <tr><th scope="row">Support</th><td>Email, best effort</td><td>Email, within 5 business days</td></tr>
+          <tr><th scope="row">Support</th><td>{% if site.launched %}WordPress.org forum, best effort{% else %}Email, best effort{% endif %}</td><td>Email, within 5 business days</td></tr>
         </tbody>
       </table>
     </div>
