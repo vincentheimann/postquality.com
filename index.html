@@ -146,7 +146,7 @@ description: PostQuality Content Review Manager is a WordPress plugin that score
           <li><svg class="icon icon-check" aria-hidden="true" focusable="false"><use href="#i-check"/></svg>Post Reviews</li>
           <li><svg class="icon icon-check" aria-hidden="true" focusable="false"><use href="#i-check"/></svg>Insert into Post</li>
           <li><svg class="icon icon-check" aria-hidden="true" focusable="false"><use href="#i-check"/></svg>Updates</li>
-          <li><svg class="icon icon-check" aria-hidden="true" focusable="false"><use href="#i-check"/></svg>Email support, best effort</li>
+          <li><svg class="icon icon-check" aria-hidden="true" focusable="false"><use href="#i-check"/></svg>{% if site.launched %}Support forum on WordPress.org, best effort{% else %}Email support, best effort{% endif %}</li>
         </ul>
         <p class="plan-note"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-info"/></svg><span>Needs your own n8n and Anthropic key. <a href="#need">What you need</a></span></p>
 {%- if site.launched %}

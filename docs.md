@@ -122,7 +122,7 @@ The guide then runs your first review.
 <details class="faq">
 <summary>Where do I report a bug?</summary>
 <div class="faq-a">
-<p>Write to <a href="mailto:{{ site.email }}">{{ site.email }}</a>, for the free plugin and for Pro. Report a security problem the same way, privately.</p>
+{% if site.launched %}<p>Questions about the free plugin go to its <a href="https://wordpress.org/support/plugin/postquality/">support forum on WordPress.org</a>. Bug reports and feature requests can also go to <a href="https://github.com/vincentheimann/postquality-plugin/issues/new/choose">GitHub issues</a>. Pro licenses include email support at <a href="mailto:{{ site.email }}">{{ site.email }}</a>. Report a security problem privately, never on a public forum or in a public issue: write to <a href="mailto:{{ site.email }}">{{ site.email }}</a>, or use GitHub's private vulnerability reporting (<a href="https://github.com/vincentheimann/postquality-plugin/security/policy">security policy</a>).</p>{% else %}<p>Write to <a href="mailto:{{ site.email }}">{{ site.email }}</a>, for the free plugin and for Pro. Report a security problem the same way, privately.</p>{% endif %}
 </div>
 </details>
 </div>
