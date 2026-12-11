@@ -13,16 +13,12 @@ plugins:
   - jekyll-seo-tag
   - jekyll-sitemap
 
-# Launch state (one flag, see README). Before launch the free plugin installs from its
-# GitHub release (github_release_url) and Pro is not on sale; on the WordPress.org
-# listing day set launched: true and fill the five values below.
-github_release_url: https://github.com/vincentheimann/postquality-plugin/releases/latest
-launched: true
-version: "4.0.9"
-version_date: "2026-12-07"
-tested_up_to: "7.1.5"
+# The released plugin (see README): the version line, the listing and the changelog.
+version: "4.1.0"
+version_date: "2026-12-10"
+tested_up_to: "7.2"
 wporg_url: "https://wordpress.org/plugins/postquality/"
-changelog_url: "https://github.com/vincentheimann/postquality-plugin/releases/tag/v4.0.9"
+changelog_url: "https://github.com/vincentheimann/postquality-plugin/releases/tag/v4.1.0"
 
 # Every page shares the sharing card (assets/og-card.png, source _tools/og-card.html; README). jekyll-seo-tag turns it
 # into og:image, twitter:image and twitter:card summary_large_image; _includes/head.html adds its size and alt text.

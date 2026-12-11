@@ -3,36 +3,16 @@ layout: default
 title: PostQuality Content Review Manager
 description: PostQuality Content Review Manager is a WordPress plugin that scores every post with AI, inside WP Admin, and ranks what to fix next.
 ---
-{%- capture interest -%}{% include interest-href.html from="the home page" %}{%- endcapture -%}
 <div class="hero on-dark">
   <div class="wrap">
     <p class="eyebrow">AI content reviews for WordPress</p>
     <h1><span class="l">Score every post.</span> <span class="l">Know what to <span class="hl">fix next</span>.</span></h1>
-    <p class="lead">As a blog grows, older posts quietly fall behind your best work. PostQuality Content Review Manager scores every post with AI, inside WP Admin, and ranks what to fix next.</p>
-{%- if site.launched %}
-    <p class="req-line"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-info"/></svg><span>You need your own n8n and an Anthropic API key, each paid separately. <a href="#need">What you need →</a></span></p>
+    <p class="lead">Older posts quietly fall behind your best work. PostQuality reviews each one with AI, inside WP Admin, and ranks what to fix first.</p>
     <div class="actions">
-      <a class="btn btn-primary" href="{{ "/#need" | relative_url }}">Get the free plugin</a>
-      <a class="btn btn-secondary" href="{{ "/pricing/" | relative_url }}">See Pro pricing</a>
+      <a class="btn btn-primary" href="{{ site.wporg_url }}">Get the free plugin<span class="vh"> on WordPress.org</span></a>
+      <a class="btn btn-secondary" href="#pro">See what Pro adds</a>
     </div>
-    <p class="version-line">Version {{ site.version }}, updated {{ site.version_date }}, tested up to WordPress {{ site.tested_up_to }} · <a href="{{ site.changelog_url }}">What's new →</a></p>
-    <p class="action-note">Start free with Review and Key Takeaways. Pro comes with a 14-day money-back guarantee.</p>
-{%- else %}
-    <div class="actions">
-      <a class="btn btn-primary" href="{{ "/#need" | relative_url }}">Get the free plugin</a>
-      <a class="btn btn-secondary" href="{{ interest }}" aria-describedby="hero-note"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-mail"/></svg>Tell me when it's on WordPress.org<span class="vh"> (opens your email app)</span></a>
-    </div>
-    <p class="action-note" id="hero-note"><strong>Free, from GitHub today.</strong> Not on WordPress.org yet: the second button opens your email app, one email when it is listed there, then your address is deleted. Or write to <a href="mailto:{{ site.email }}">{{ site.email }}</a>.</p>
-{%- endif %}
-    <ul class="ticks" role="list">
-      <li><svg class="icon icon-check" aria-hidden="true" focusable="false"><use href="#i-check"/></svg>Runs on your own n8n and Anthropic key</li>
-      <li><svg class="icon icon-check" aria-hidden="true" focusable="false"><use href="#i-check"/></svg>Your posts go only there</li>
-{%- if site.launched %}
-      <li><svg class="icon icon-check" aria-hidden="true" focusable="false"><use href="#i-check"/></svg>Nothing deleted if Pro ends</li>
-{%- else %}
-      <li><svg class="icon icon-check" aria-hidden="true" focusable="false"><use href="#i-check"/></svg>Free plugin, no license needed</li>
-{%- endif %}
-    </ul>
+    <p class="action-note">Free on WordPress.org. Runs on your own n8n and Anthropic key. <a href="#need">What you need</a></p>
   </div>
 </div>
 
@@ -42,177 +22,77 @@ description: PostQuality Content Review Manager is a WordPress plugin that score
   </div>
 </div>
 
-<section class="section section-first tint" aria-labelledby="pillars-h">
+<section class="section section-first tint" aria-labelledby="review-h">
   <div class="wrap pillars">
     <div>
-      <h2 id="pillars-h"><span class="kicker">What a review looks at</span> Four pillars, any niche</h2>
-      <ul class="pillar-list" role="list">
-        <li><svg class="icon icon-check" aria-hidden="true" focusable="false"><use href="#i-check"/></svg>Structure</li>
-        <li><svg class="icon icon-check" aria-hidden="true" focusable="false"><use href="#i-check"/></svg>Readability</li>
-        <li><svg class="icon icon-check" aria-hidden="true" focusable="false"><use href="#i-check"/></svg>Engagement</li>
-        <li><svg class="icon icon-check" aria-hidden="true" focusable="false"><use href="#i-check"/></svg>Credibility</li>
+      <h2 id="review-h"><span class="kicker">Free</span> A score, and the edits that matter most</h2>
+      <ul class="features" role="list">
+        <li><svg class="icon icon-check" aria-hidden="true" focusable="false"><use href="#i-check"/></svg>Every post scored on four pillars: Structure, Readability, Engagement, Credibility.</li>
+        <li><svg class="icon icon-check" aria-hidden="true" focusable="false"><use href="#i-check"/></svg>The top edits to make.</li>
+        <li><svg class="icon icon-check" aria-hidden="true" focusable="false"><use href="#i-check"/></svg>A Fix next list across your whole blog.</li>
       </ul>
-      <p class="pillars-note">Every post is scored on the same four pillars, then you get the edits that matter most. Your niche comes in through a Blog Profile and your Editorial Standards, not through code.</p>
+      <p class="pillars-note">Any niche: describe your blog once, in Settings.</p>
     </div>
     {% include screenshot.html src="review" width="960" height="824" alt="A review in Post Reviews: score 70, Needs revision; pillar scores Structure 68, Readability 74, Engagement 59, Credibility 81; three top edits, the first: open with the reader's problem." caption="A review in Post Reviews. Fictional post." %}
   </div>
 </section>
 
+<section class="section pro-block on-dark" id="pro" aria-labelledby="pro-h">
+  <div class="wrap pillars">
+    <div>
+      <h2 id="pro-h"><span class="kicker">Pro</span> Pro does the fixing with you</h2>
+      <ul class="pro-list" role="list">
+        <li><strong>Rewrite the post.</strong> Same meaning, clearer structure. Your original stays in the revisions.</li>
+        <li><strong>Check sources and SEO.</strong> Claims that need a source, with suggestions. A focus keyphrase and a meta description. Or every check at once with Audit.</li>
+        <li><strong>Review on a schedule.</strong> Reviewed daily or weekly, so aging posts surface on their own.</li>
+      </ul>
+      <p class="pro-price">From 49 a year for one site. 14-day money-back guarantee.</p>
+      <div class="actions">
+        <a class="btn btn-secondary" href="{{ "/pricing/" | relative_url }}">See Pro pricing</a>
+      </div>
+      <p class="pro-link"><a href="{{ "/docs/features/" | relative_url }}">See every Pro feature<span aria-hidden="true"> →</span></a></p>
+    </div>
+    {% include screenshot.html src="feature-sources" width="1440" height="1428" alt="A post's Sources tab: Needs revision, score 55; 3 claims, 1 sourced, 0 unsourced critical, 1 unsourced moderate, verdict needs sources; two claims without a source, one moderate and one low, each with its issue and a suggestion; three rewritten sources; buttons Insert into Post and Re-run Sources." caption="The Sources tab. Demo posts, fictional scores." %}
+  </div>
+</section>
+
 <section class="section" id="need" aria-labelledby="need-h">
   <div class="wrap">
-    <h2 id="need-h"><span class="kicker">Before you install</span> What you need</h2>
-    <p class="section-lead">PostQuality runs on your own accounts, so you hold the keys. Check these three first.</p>
+    <h2 id="need-h">What you need</h2>
+    <p class="section-lead">Your posts go only to your own n8n and, through it, to Anthropic.</p>
     <ul class="need" role="list">
       <li class="need-item">
         <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-workflow"/></svg>
         <h3>Your own n8n</h3>
-        <p>The workflow tool your reviews run in. Self-hosted; your site and n8n must reach each other. No n8n yet? <a href="{{ "/docs/#getting-n8n" | relative_url }}">How to get n8n</a>.</p>
+        <p>Self-hosted, and reachable from your site. <a href="{{ "/docs/#getting-n8n" | relative_url }}">How to get n8n</a></p>
       </li>
       <li class="need-item">
         <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-key"/></svg>
         <h3>An Anthropic API key</h3>
-        <p>The setup guide checks it once and stores it in n8n, never in the plugin.</p>
+        <p>Checked once by the setup guide, stored in n8n, never in the plugin.</p>
       </li>
       <li class="need-item">
         <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-bill"/></svg>
         <h3>Your own AI bill</h3>
-        <p>You pay Anthropic per review, at most $0.03 for a short post and $0.04 for a long one on the default model, and your n8n hosting. Cap it with a spend limit in your Anthropic account. <a href="{{ "/docs/#cost" | relative_url }}">What it costs</a>.</p>
+        <p>You pay Anthropic per review, at most $0.03 for a short post and $0.04 for a long one on the default model, and your n8n hosting. <a href="{{ "/docs/#cost" | relative_url }}">What it costs</a></p>
       </li>
     </ul>
-    <ul class="chips" role="list">
-      <li class="chip">WordPress 6.6+</li>
-      <li class="chip">PHP 8.1+</li>
-      <li class="chip">Single site, no Multisite</li>
-    </ul>
-    <p class="fit">A good fit if you run your own WordPress and can follow a setup guide for n8n. Not a fit if you want a hosted service with nothing to set up.</p>
-{%- if site.launched %}
+    <p class="fit">WordPress 6.6+, PHP 8.1+, single site. Not a hosted service: you set it up once.</p>
     <div class="install">
-      <a class="btn btn-primary-light" href="{{ site.wporg_url }}" aria-describedby="install-note">Install from WordPress.org</a>
+      <a class="btn btn-primary-light" href="{{ site.wporg_url }}">Get the free plugin<span class="vh"> on WordPress.org</span></a>
       <p class="version-line">Version {{ site.version }}, updated {{ site.version_date }}, tested up to WordPress {{ site.tested_up_to }} · <a href="{{ site.changelog_url }}">What's new →</a></p>
-      <p class="install-note" id="install-note">Opens the plugin's WordPress.org page.</p>
     </div>
-{%- else %}
-    <div class="install">
-      <a class="btn btn-primary-light" href="{{ site.github_release_url }}" aria-describedby="install-note">Download from GitHub</a>
-      <p class="install-note" id="install-note">Opens the latest release on GitHub: download the zip, then upload it in WordPress under Plugins → Add New Plugin → Upload Plugin.</p>
-    </div>
-{%- endif %}
-  </div>
-</section>
-
-<section class="section tint" aria-labelledby="how-h">
-  <div class="wrap">
-    <h2 id="how-h"><span class="kicker">How it works</span> Three steps to your first score</h2>
-    <ol class="steps" role="list">
-      <li>
-        <span class="step-n" aria-hidden="true">1</span>
-        <h3>Connect your accounts</h3>
-        <p>The setup guide asks for three values: your n8n address, an n8n API key and your Anthropic key. It builds the workflow and tests the connection both ways.</p>
-      </li>
-      <li>
-        <span class="step-n" aria-hidden="true">2</span>
-        <h3>Review a post</h3>
-        <p>Click Review on a post, or select several at once. Your site sends each one to your own n8n workflow, which asks Anthropic's models.</p>
-      </li>
-      <li>
-        <span class="step-n" aria-hidden="true">3</span>
-        <h3>Fix what matters first</h3>
-        <p>The score, the issues and the suggested edits come back into WP Admin. The Dashboard ranks what to fix next.</p>
-      </li>
-    </ol>
-    <div class="how-shot">
-      {% include screenshot.html src="setup" width="1440" height="713" phone="setup-phone" phone_width="800" phone_height="1386" alt="The PostQuality setup guide at step 2 of 5, Set up the workflow, its five steps listed beside it: Connect your n8n, Set up the workflow, Run your first review, Choose your Blog Profile, Set your Editorial Standards. The Anthropic API key field is empty." caption="The setup guide's second step: your Anthropic API key. The first asks for your n8n address and an n8n API key." %}
-    </div>
-    <ol class="flow" role="list" aria-label="Where your content goes">
-      <li><span class="flow-node flow-end">Your site</span></li>
-      <li><svg class="icon flow-arrow" aria-hidden="true" focusable="false"><use href="#i-arrow"/></svg><span class="flow-node">Your n8n workflow</span></li>
-      <li><svg class="icon flow-arrow" aria-hidden="true" focusable="false"><use href="#i-arrow"/></svg><span class="flow-node">Anthropic's models</span></li>
-      <li><svg class="icon flow-arrow" aria-hidden="true" focusable="false"><use href="#i-arrow"/></svg><span class="flow-node flow-end">Back in WP Admin</span></li>
-    </ol>
-    <p class="trust"><svg class="icon icon-check" aria-hidden="true" focusable="false"><use href="#i-check"/></svg><span>Your posts go only to your own n8n and, through it, to Anthropic. <a href="{{ "/privacy/" | relative_url }}">Privacy</a>.</span></p>
-  </div>
-</section>
-
-<section class="section" aria-labelledby="plans-h">
-  <div class="wrap">
-    <h2 id="plans-h"><span class="kicker">Free and Pro</span> Start free. Pro adds the agents and the automation.</h2>
-    <div class="plans">
-      <article class="plan plan-free" aria-labelledby="free-h">
-        <h3 id="free-h">Free</h3>
-        <p class="plan-sub">No license needed.</p>
-        <ul class="features" role="list">
-          <li><svg class="icon icon-check" aria-hidden="true" focusable="false"><use href="#i-check"/></svg>Review and Key Takeaways on every post</li>
-          <li><svg class="icon icon-check" aria-hidden="true" focusable="false"><use href="#i-check"/></svg>Dashboard: Fix next and the trend</li>
-          <li><svg class="icon icon-check" aria-hidden="true" focusable="false"><use href="#i-check"/></svg>Post Reviews</li>
-          <li><svg class="icon icon-check" aria-hidden="true" focusable="false"><use href="#i-check"/></svg>Insert into Post</li>
-          <li><svg class="icon icon-check" aria-hidden="true" focusable="false"><use href="#i-check"/></svg>Updates</li>
-          <li><svg class="icon icon-check" aria-hidden="true" focusable="false"><use href="#i-check"/></svg>{% if site.launched %}Support forum on WordPress.org, best effort{% else %}Email support, best effort{% endif %}</li>
-        </ul>
-        <p class="plan-note"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-info"/></svg><span>Needs your own n8n and Anthropic key. <a href="#need">What you need</a></span></p>
-{%- if site.launched %}
-        <a class="btn btn-primary-light" href="{{ "/#need" | relative_url }}">Get the free plugin</a>
-        <p class="plan-foot">Free, from WordPress.org.</p>
-{%- else %}
-        <a class="btn btn-primary-light" href="{{ "/#need" | relative_url }}">Get the free plugin</a>
-        <p class="plan-foot">Free, from GitHub until the WordPress.org listing.</p>
-{%- endif %}
-      </article>
-      <article class="plan plan-pro on-dark" aria-labelledby="pro-h">
-        <h3 id="pro-h">Pro</h3>
-        <p class="price"><span class="price-big">49</span> <span class="price-per">per year, 1 site,<br> USD, EUR or CHF</span></p>
-        <p class="price-more">99 for 5 sites, 199 for unlimited sites. Plus VAT or sales tax where it applies.</p>
-        <ul class="features" role="list">
-          <li><svg class="icon icon-check" aria-hidden="true" focusable="false"><use href="#i-check"/></svg>Everything in Free</li>
-          <li><svg class="icon icon-check" aria-hidden="true" focusable="false"><use href="#i-check"/></svg>Rewrite, Sources, SEO and Audit agents</li>
-          <li><svg class="icon icon-check" aria-hidden="true" focusable="false"><use href="#i-check"/></svg>Per-agent model and instructions</li>
-          <li><svg class="icon icon-check" aria-hidden="true" focusable="false"><use href="#i-check"/></svg>Automated Reviews on a schedule</li>
-          <li><svg class="icon icon-check" aria-hidden="true" focusable="false"><use href="#i-check"/></svg>Roles: what each role may do</li>
-          <li><svg class="icon icon-check" aria-hidden="true" focusable="false"><use href="#i-check"/></svg>Email support within 5 business days</li>
-        </ul>
-        <a class="btn btn-secondary" href="{{ "/pricing/" | relative_url }}">See Pro pricing</a>
-        <p class="plan-link"><a href="{{ "/docs/features/" | relative_url }}">See every feature<span aria-hidden="true"> →</span></a></p>
-{%- unless site.launched %}
-        <p class="plan-foot">On sale with the WordPress.org listing.</p>
-{%- endunless %}
-      </article>
-    </div>
-    <ul class="assure" role="list">
-      <li class="assure-item">
-        <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-shield-check"/></svg>
-        <div>
-          <h3>14-day money-back guarantee</h3>
-          <p>Full refund within 14 days of buying or renewing, no questions asked. Freemius handles checkout, tax, invoices and refunds.</p>
-        </div>
-      </li>
-      <li class="assure-item">
-        <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-archive"/></svg>
-        <div>
-          <h3>Nothing deleted if Pro ends</h3>
-          <p>Your site returns to Free. Reviews, settings, schedules and role rights stay.</p>
-        </div>
-      </li>
-    </ul>
   </div>
 </section>
 
 <section class="section tint closing" aria-labelledby="closing-h">
   <div class="wrap">
-{%- if site.launched %}
     <h2 id="closing-h">Start with the free plugin.</h2>
-    <p class="closing-text">Review and Key Takeaways on every post, no license. Check what you need, then install from WordPress.org.</p>
+    <p class="closing-text">Review and Key Takeaways on every post, with no time limit.</p>
     <div class="actions">
-      <a class="btn btn-primary-light" href="{{ "/#need" | relative_url }}">Get the free plugin</a>
+      <a class="btn btn-primary-light" href="{{ site.wporg_url }}">Get the free plugin<span class="vh"> on WordPress.org</span></a>
       <a class="btn btn-secondary-light" href="{{ "/pricing/" | relative_url }}">See Pro pricing</a>
     </div>
-{%- else %}
-    <h2 id="closing-h">Start with the free plugin.</h2>
-    <p class="closing-text">Review and Key Takeaways on every post, no license. Check what you need, then download it from GitHub.</p>
-    <div class="actions">
-      <a class="btn btn-primary-light" href="{{ "/#need" | relative_url }}">Get the free plugin</a>
-      <a class="btn btn-secondary-light" href="{{ interest }}"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-mail"/></svg>Tell me when it's on WordPress.org<span class="vh"> (opens your email app)</span></a>
-    </div>
-    <p class="closing-foot">The second button opens your email app: one email when the plugin is listed on WordPress.org, then your address is deleted.</p>
-{%- endif %}
   </div>
 </section>
 

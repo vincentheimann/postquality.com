@@ -21,7 +21,7 @@
   {%- if page.url == "/" -%}
   {%- comment -%}
     The product, for search engines, on the home page (the page about it). jekyll-seo-tag adds its own JSON-LD:
-    WebSite on the home page, WebPage on the others. Offers only once the plugin is out (launched: true): the free
+    WebSite on the home page, WebPage on the others. Offers: the free
     plugin first, then Pro's 1-site price, one per currency.
   {%- endcomment %}
   <script type="application/ld+json">
@@ -33,15 +33,13 @@
     "url": {{ "/" | absolute_url | jsonify }},
     "applicationCategory": "BusinessApplication",
     "operatingSystem": "WordPress 6.6+",
-    "author": { "@type": "Person", "name": {{ site.author | jsonify }} }
-    {%- if site.launched -%},
+    "author": { "@type": "Person", "name": {{ site.author | jsonify }} },
     "offers": [
       { "@type": "Offer", "name": "Free", "price": "0", "priceCurrency": "USD", "url": {{ "/#need" | absolute_url | jsonify }} },
       {%- for c in site.data.pricing.currencies %}
       { "@type": "Offer", "name": "Pro, 1 site, per year", "price": "{{ site.data.pricing.packs[0].price }}", "priceCurrency": "{{ c.label }}", "url": {{ "/pricing/" | absolute_url | jsonify }} }{% unless forloop.last %},{% endunless %}
       {%- endfor %}
     ]
-    {%- endif %}
   }
   </script>
   {%- endif %}
