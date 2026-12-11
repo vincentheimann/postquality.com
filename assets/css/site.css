@@ -513,6 +513,19 @@ a:hover { text-decoration-thickness: 2px; }
 .author { padding: 36px 0; }
 .author .trust { margin: 0 auto; }
 
+/* ---------- the Features page: a Pro section's "How it works" disclosure and the closing ticks ---------- */
+.kicker .chip-link { margin-left: 0; }
+.feat .pillars > div > p { margin: 14px 0 0; font-size: var(--fs-body-card); line-height: 1.55; }
+.feat .pillars > div > .pillars-note { margin-top: 18px; }
+.feat .pillars > div > .kicker { margin: 0 0 10px; font-size: var(--fs-label-caps); line-height: 1.3; }
+.feat .pillars .actions { margin-top: 24px; }
+.how { margin-top: 48px; }
+.how .faq-a > div + div, .how .faq-a > div + p { margin-top: 28px; }
+.how .shot { margin: 14px 0 0; }
+.how .how-ref { margin-top: 20px; font-weight: 600; }
+.closing .closing-ticks { display: inline-block; margin: 22px 0 0; text-align: left; }
+.closing .pro-link { margin-top: 20px; }
+
 /* ---------- text pages (/support/, the policies, 404, and pricing/docs until build 2) ---------- */
 .text-page { padding: 72px 0 96px; }
 .measure { max-width: 720px; }

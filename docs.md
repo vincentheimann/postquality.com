@@ -4,6 +4,7 @@ title: Documentation
 description: How to set up and use PostQuality Content Review Manager, from what it needs to upgrading to Pro.
 permalink: /docs/
 ---
+{%- capture pro -%}<a class="chip chip-link" href="{{ "/pricing/#compare-h" | relative_url }}">Pro</a>{%- endcapture %}
 
 How to set up and use PostQuality Content Review Manager, from what it needs to upgrading to Pro.
 
@@ -15,6 +16,7 @@ How to set up and use PostQuality Content Review Manager, from what it needs to 
 <li><a href="#getting-started">Getting started</a></li>
 <li><a href="#set-up-by-hand">Set up by hand</a></li>
 <li><a href="#using-it">Using it</a></li>
+<li><a href="#commands-and-settings">Commands and settings</a></li>
 <li><a href="#upgrade-to-pro">Upgrade to Pro</a></li>
 <li><a href="#faq">FAQ</a></li>
 </ul>
@@ -69,12 +71,101 @@ The guide then runs your first review.
 
 - **Post Reviews** lists every post with its latest score and status. Click Review to score a post, or select several and review them together.
 - **Dashboard** shows the posts to fix next, the average score and the trend.
+- **Could not complete** marks a post whose latest review could not complete: it has its own chip in Post Reviews and tile on the Dashboard, leads Fix next, and shows the AI provider's reason in its Details and History.
 - **Insert into Post** puts the suggested Takeaways, or Sources (Pro), into the post with one click, as a plain list or (Pro) in a pattern you design in Appearance → Patterns.
 - **Automated Reviews** (Pro) scores posts on a schedule, by age and score.
 - **Roles** (Pro) sets what each WordPress role can do in the plugin.
-- [Features]({{ "/docs/features/" | relative_url }}) shows every command, Insert into Post and each Settings tab with a picture, and marks what Pro adds.
+- [Features]({{ "/docs/features/" | relative_url }}) shows what Pro adds, with a picture of each.
 
 {% include screenshot.html src="review-list" width="1440" height="911" alt="Post Reviews in WP Admin: status filters All 26, Ready to ship 12, Needs revision 7, Major revision 3, Not analyzed 4; a table of posts with each one's score, its status as an icon, a label and a colour, and the date of its last review." caption="Post Reviews in WP Admin. Demo posts, fictional scores." %}
+
+## Commands and settings {#commands-and-settings}
+
+What each part of PostQuality Content Review Manager does: the commands you run from Post Reviews, Insert into Post, then the Settings tabs. Review and Takeaways stay free; Pro adds every part marked Pro.
+
+### Review {#ref-review}
+
+A score on four pillars, Structure, Readability, Engagement and Credibility, and the top edits to make. Its status follows the score: Ready to ship from 71, Needs revision from 41 to 70, Major revision at 40 or below.
+
+[See it on the Features page]({{ "/docs/features/#review" | relative_url }})
+
+### Takeaways {#ref-takeaways}
+
+The post's main points as a list, ready to insert into the post: three to five specific items, 25 words or fewer each. It also checks the takeaways block the post already has, if any.
+
+[See it on the Features page]({{ "/docs/features/#takeaways" | relative_url }})
+
+### Sources {{ pro }} {#ref-sources}
+
+Finds the post's factual claims and checks whether each has a source, needs one or should be worded more cautiously; medical, financial and safety claims count as critical. It suggests sources you can insert at the end of the post.
+
+[See it on the Features page]({{ "/docs/features/#sources" | relative_url }})
+
+### SEO {{ pro }} {#ref-seo}
+
+Checks the focus keyphrase and the meta description, and proposes new ones where they are weak or missing: two to four words for the keyphrase, 120 to 156 characters for the description. With Yoast SEO active, it reads the post's current ones first.
+
+[See it on the Features page]({{ "/docs/features/#seo" | relative_url }})
+
+### Audit {{ pro }} {#ref-audit}
+
+A review, a Takeaways check, a Sources check and an SEO check of the post in one run, scored like Review.
+
+[See it on the Features page]({{ "/docs/features/#audit" | relative_url }})
+
+### Rewrite {{ pro }} {#ref-rewrite}
+
+Rewrites the post to improve its structure, readability and engagement while keeping its meaning, in line with your Blog Profile and Editorial Standards, and writes a new excerpt. The post is saved with the status Pending Review and the original stays in its revisions. Rewrite needs Application Passwords on your site; they are usually off when the site does not run on HTTPS.
+
+[See it on the Features page]({{ "/docs/features/#rewrite" | relative_url }})
+
+### Insert into Post {#ref-insert-into-post}
+
+Puts the suggested takeaways into the post at the top, as a plain list, and replaces any Takeaways inserted earlier. The post is saved right away and keeps its status; the previous version stays in Revisions.
+
+[See it on the Features page]({{ "/docs/features/#insert-into-post" | relative_url }})
+
+#### Pattern to use {{ pro }} {#ref-pattern-to-use}
+
+Insert into Post also puts the suggested sources at the end of the post, and can fill the first List block of a pattern you design in Appearance → Patterns instead of a plain list. Choose the pattern for Takeaways and for Sources in [Agent-Specific Overrides](#ref-agent-specific-overrides).
+
+[See it on the Features page]({{ "/docs/features/#pattern-to-use" | relative_url }})
+
+### Connection {#ref-connection}
+
+Your plan, and the n8n webhook address and token, which live on the n8n Workflow page. Add a **Notification URL**, such as a chat webhook, and the workflow posts a short report there each time a command finishes.
+
+{% include screenshot.html src="feature-connection" width="1440" height="1124" phone="feature-connection-phone" phone_width="772" phone_height="1454" alt="Settings, Connection tab: License, Current plan: Pro, everything unlocked; n8n Connection with a placeholder n8n Webhook URL and a link to the n8n Workflow page for the Webhook Token; an empty Notification URL field." caption="Settings, Connection, on Pro. Demo site." %}
+
+### AI {#ref-ai}
+
+The **Default Model** every agent uses, and your **Blog Profile** and **Editorial Standards**: a preset, or your own text under Custom, sent with your commands so reviews and rewrites fit your site. A table shows what each agent sends; a change applies on the next command, with no n8n re-import.
+
+{% include screenshot.html src="feature-ai" width="1440" height="1712" alt="Settings, AI tab: AI Model with the Default Model Claude Sonnet 5.5, best quality/cost balance at $2 / $10 per million tokens; AI Prompts & Context with the Agnostic Scoring Framework note and the Blog Profile set to Technical / IT Blog, its preset text shown below." caption="Settings, AI: the model and the Blog Profile. Demo site." %}
+
+#### Agent-Specific Overrides {{ pro }} {#ref-agent-specific-overrides}
+
+For each agent: a different **Model**, its **Reasoning Effort** or **Temperature**, **Additional Instructions** and, for Takeaways and Sources, the **Pattern to use**. When the selected model does not support Reasoning Effort or Temperature, that control is turned off, with a note to use the other.
+
+{% include screenshot.html src="feature-overrides" width="1440" height="1428" phone="feature-overrides-phone" phone_width="772" phone_height="1414" alt="The Key Takeaways Agent open in Agent-Specific Overrides: Model Claude Haiku 4.5, Reasoning Effort not available for that model, Temperature 0.2, two sentences of Additional Instructions, Pattern to use set to a pattern named Key takeaways box." caption="Agent-Specific Overrides for the Key Takeaways Agent. Demo site." %}
+
+### Automation {{ pro }} {#ref-automation}
+
+**Automated Reviews (Cron)** runs Review, SEO or Audit daily or weekly on a batch of posts, picked by their latest result from that agent: none yet, a score below the **Min Score Threshold**, or older than the **Max Result Age (days)**. Scheduled reviews do not count toward the monthly quota.
+
+{% include screenshot.html src="feature-automation" width="1440" height="1366" phone="feature-automation-phone" phone_width="772" phone_height="1690" alt="Settings, Automation tab: Automated Reviews (Cron) enabled, Frequency Weekly, Batch Size 5, Command Review, Min Score Threshold 70, Max Result Age 90 days." caption="Settings, Automation. Demo site." %}
+
+### Usage & Limits {#ref-usage-and-limits}
+
+The **Monthly Quota**: how many manual AI actions each Author may run a month, 20 by default, 0 for no limit. Editors and Administrators have no limit.
+
+{% include screenshot.html src="feature-usage" width="1440" height="540" phone="feature-usage-phone" phone_width="772" phone_height="724" alt="Settings, Usage & Limits tab: Monthly Quota, AI Actions per User 20." caption="Settings, Usage & Limits. Demo site." %}
+
+### Roles {{ pro }} {#ref-roles}
+
+What each WordPress role can do in the plugin: **View reviews**, **Run Review and Key Takeaways**, **Run paid agents**, **Manage agents** and **Manage settings**, applied to every user with that role. Roles that run the whole site, such as Administrator, keep everything, and a role with **Run paid agents** is not subject to the monthly quota.
+
+{% include screenshot.html src="feature-roles" width="1440" height="1014" alt="Settings, Roles tab: a table of roles by View reviews, Run Review and Key Takeaways, Run paid agents, Manage agents and Manage settings; Administrator has every box ticked and locked, Editor all but Manage settings, Author the first two, Contributor View reviews only, Subscriber none." caption="Settings, Roles. Demo site." %}
 
 ## Upgrade to Pro {#upgrade-to-pro}
 
