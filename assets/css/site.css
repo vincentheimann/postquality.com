@@ -477,35 +477,13 @@ a:hover { text-decoration-thickness: 2px; }
 }
 .trust .icon { margin-top: 3px; }
 
-/* ---------- prices, feature lists, assurance cards ---------- */
+/* ---------- prices and feature lists ---------- */
 .price { display: flex; align-items: flex-end; gap: 12px; margin: 18px 0 4px; }
 .price-big { font-size: var(--fs-price); line-height: .9; font-weight: 700; letter-spacing: -.02em; }
 .price-per { color: var(--ink-lead-on-navy); font-size: var(--fs-caption); line-height: 1.35; }
 .features { margin: 22px 0 28px; padding: 0; list-style: none; }
 .features li { display: flex; align-items: flex-start; gap: 10px; margin-bottom: 10px; font-size: var(--fs-body-card); line-height: 1.45; }
 .features .icon { margin-top: 1px; }
-.assure {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: var(--gap-lg);
-  margin: 24px 0 0;
-  padding: 0;
-  list-style: none;
-}
-.assure-item {
-  display: flex;
-  align-items: flex-start;
-  gap: 14px;
-  padding: 18px 20px;
-  background: var(--white);
-  border: 1px solid var(--hairline);
-  border-left: 4px solid var(--check-green);
-  border-radius: var(--rounded-sm);
-}
-.assure-item .icon { width: 28px; height: 28px; color: var(--navy); }
-.assure-item h3 { margin: 0 0 4px; font-size: var(--fs-title-sm); line-height: 1.3; }
-.assure-item p { margin: 0; font-size: var(--fs-body-sm); line-height: 1.55; }
-
 /* ---------- closing action and author line ---------- */
 .closing { text-align: center; }
 .closing-text { max-width: 620px; margin: 14px auto 0; font-size: var(--fs-section-lead); line-height: 1.55; }
@@ -628,7 +606,7 @@ main [id] { scroll-margin-top: 24px; }
   padding: 0;
   list-style: none;
 }
-.pack {                         /* three equal white cards, none highlighted */
+.pack {                         /* three white cards; the 1-site pack is the dark one (.pack-featured) */
   display: flex;
   flex-direction: column;
   padding: var(--card-padding-lg);
@@ -643,6 +621,15 @@ main [id] { scroll-margin-top: 24px; }
 .pack .price-per strong { color: var(--navy); }
 .price-month { color: var(--ink-muted); }
 .pack-prices { flex: 1 0 auto; margin: 0 0 24px; }   /* the buttons line up at the foot of equal cards */
+/* the 1-site pack: navy fill and white text (the home page's Pro block tokens), the primary-on-dark button;
+   the others keep the light fill and the outline button; .on-dark on the card turns the focus ring white */
+.pack-featured { background: var(--navy); border-color: var(--navy); color: var(--white); }
+.pack-featured h3 { color: var(--white); }
+.pack-featured .pack-who { color: var(--ink-lead-on-navy); }
+.pack-featured .price { color: var(--white); }
+.pack-featured .price-per { color: var(--ink-lead-on-navy); }
+.pack-featured .price-per strong { color: var(--white); }
+.pack-featured .price-month { color: var(--ink-muted-on-dark); }
 .cur-note { margin: 14px 0 0; color: var(--ink-muted); font-size: var(--fs-caption); line-height: 1.5; }
 
 @supports selector(:has(a)) {
@@ -665,18 +652,11 @@ main [id] { scroll-margin-top: 24px; }
   .pack .btn + .btn { margin-top: 10px; }
 }
 
-.buy-notes { max-width: 760px; margin: 24px 0 0; padding: 0; list-style: none; font-size: var(--fs-body-sm); line-height: 1.55; }
-.cost-line {
-  display: flex;
-  align-items: flex-start;
-  gap: 10px;
-  max-width: 760px;
-  margin: 28px 0 0;
-  color: var(--ink-body);
-  font-size: var(--fs-body-card);
-  line-height: 1.55;
-}
-.cost-line .icon { margin-top: 3px; color: var(--navy); }
+/* the ticks under the packs, then the one small line of purchase facts */
+.pack-ticks { display: flex; flex-wrap: wrap; gap: 8px 28px; margin: 28px 0 0; }
+.pack-ticks li { margin-bottom: 0; }
+.buy-note { max-width: 760px; margin: 16px 0 0; color: var(--ink-body); font-size: var(--fs-caption); line-height: 1.55; }
+.closing-line { text-align: center; }
 
 /* ---------- FAQ (/pricing/, /docs/): native details/summary, all closed on load ---------- */
 .faq-list { max-width: 800px; margin: 28px 0 0; border-top: 1px solid var(--hairline); }
@@ -845,7 +825,6 @@ main [id] { scroll-margin-top: 24px; }
   .need-item p { font-size: var(--fs-body-card-mobile); }
   .text-page .shot { max-width: 480px; margin-left: auto; margin-right: auto; }  /* the docs pictures: the 800 px phone crop at its home-page size */
   .trust { justify-content: flex-start; font-size: var(--fs-body-card-mobile); }
-  .assure { grid-template-columns: minmax(0, 1fr); }
   .closing { text-align: left; }
   .closing-text { margin-left: 0; }
   .author { padding: 28px 0; }
@@ -861,7 +840,8 @@ main [id] { scroll-margin-top: 24px; }
   .compare thead th { font-size: var(--fs-body-card-mobile); }
   .packs { grid-template-columns: minmax(0, 1fr); gap: var(--gap-sm); }
   .pack { padding: 24px 20px; }
-  .cost-line { font-size: var(--fs-body-card-mobile); }
+  .pack-ticks { flex-direction: column; }
+  .closing-line .btn { width: 100%; }
   .faq > summary { padding-right: 36px; }
   .faq > summary::before, .faq > summary::after { right: 6px; }
   .faq-a p { font-size: var(--fs-body-card-mobile); }

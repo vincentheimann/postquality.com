@@ -12,6 +12,7 @@ currencies:
     label: CHF
 packs:
   - label: "1 site"
+    featured: true
     buy: "Buy for 1 site"
     who: "One blog."
     price: 49
