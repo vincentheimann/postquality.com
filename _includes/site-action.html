@@ -1,6 +1,5 @@
 {%- comment -%}
-  The site-wide primary action, in the header row and last in the Menu: Get the free plugin, to the What you need
-  block, which ends with the install link (GitHub before the WordPress.org listing, WordPress.org after it).
-  Parameter: from = the placement phrase, kept for callers; unused since the free plugin is installable.
+  The site-wide primary action, in the header row and last in the Menu: Get the free plugin, to the plugin's
+  WordPress.org listing (the same destination as every other "Get the free plugin" on the site).
 {%- endcomment -%}
-<a class="btn btn-primary btn-small" href="{{ "/#need" | relative_url }}">Get the free plugin</a>
+<a class="btn btn-primary btn-small" href="{{ site.wporg_url }}">Get the free plugin<span class="vh"> on WordPress.org</span></a>
