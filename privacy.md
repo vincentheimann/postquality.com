@@ -4,7 +4,6 @@ title: Privacy policy
 description: What the PostQuality Content Review Manager plugin sends and stores, what Freemius handles for Pro, and how this website treats your visit.
 permalink: /privacy/
 ---
-
 _PostQuality Content Review Manager, a WordPress plugin by Vincent Heimann. Last updated 2026-12-23. Published at https://postquality.com/privacy; questions to hello@postquality.com._
 
 This policy covers three things: the plugin running on your WordPress site, the Pro licensing service, and the website postquality.com. Short version: the plugin sends your post text to **your own** n8n instance and the AI provider **you** configured; the plugin's author receives nothing from your site unless you opt in to usage data or buy a Pro license, not even when you deactivate or delete the plugin. After an opt-out, Freemius may still receive the technical updates described under Optional usage data.
@@ -28,10 +27,14 @@ Nothing is sent before you configure a webhook address or connect an n8n instanc
 - A table of review results (post ID, command, score, status, the AI output, the date), kept until you delete a post's results on Post Reviews or delete the plugin.
 - The plugin settings, including your n8n webhook address and token and your settings text.
 - If you connect your n8n instance by key: its address, the n8n API key and the result of the last check; once the plugin has set the workflow up, the IDs of the workflow and credentials it created there or that you let it manage, so that rotating the webhook token writes the new one into that webhook credential and updating the workflow writes the new template onto that workflow. The key is kept in your site's database, as WordPress keeps other secrets, and is never sent anywhere but that address; only its last four characters are shown in WP Admin, so you can tell which key is stored. **Forget key** on the n8n Workflow page removes it. An n8n API key opens your whole n8n instance, so create one for this site alone, with an expiration date, and delete it in n8n when you stop using the plugin.
+- On Pro, the names you give a category (Posts, Categories) and the results of the Categories pass: for each post the pass finds a match in (and, once a post had one, at every later pass), the categories it could belong to, the names found and where, and the date of the pass; and for each complete pass, its date and how many posts it read. The pass runs on your site, reads your posts there and sends nothing anywhere. The results are kept in the table of review results above; deleting the plugin removes that table and the names.
 - A monthly counter of AI actions per user, used for the Author quota.
+- Your Post Reviews view choices (posts per page, hidden columns), in WordPress's own per-user preferences.
 - Per-role plugin capabilities, stored in your site's roles.
 
-Deleting the plugin (not just deactivating it) removes the table, the settings (the n8n address and API key included), the counters and the capabilities. It leaves `fs_accounts`, the record Freemius keeps in your site's database for every Freemius-powered plugin or theme on the site. After an opt-in or a license activation that record holds the name and email address of the connected Freemius account and, if you activated a license, its key; you can delete it once no other Freemius-powered plugin or theme is installed.
+Deleting the plugin (not just deactivating it) removes the table, the settings (the n8n address and API key included), the counters, your Post Reviews view choices and the capabilities. It leaves `fs_accounts`, the record Freemius keeps in your site's database for every Freemius-powered plugin or theme on the site. After an opt-in or a license activation that record holds the name and email address of the connected Freemius account and, if you activated a license, its key; you can delete it once no other Freemius-powered plugin or theme is installed.
+
+You can also remove what the plugin stores without deleting it: an Administrator opens Settings → Danger Zone and can delete all review results, reset the settings (the webhook token and the n8n address stay), or delete all plugin data, which removes the same things as deleting the plugin and then sets the plugin up again with an empty table and the default role choices. The last one leaves `fs_accounts` and your license in place, as deleting the plugin does, and removes nothing from n8n unless you tick the box that asks it to remove the workflow and credentials the plugin created there. Reviews can be downloaded as a JSON file first.
 
 ### Visitors to your site
 
