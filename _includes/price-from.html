@@ -1,0 +1,2 @@
+{%- comment -%}The 1-site Pro price with its currencies, read from _data/pricing.yml: "49 USD, EUR or CHF". Used where no currency switch is shown.{%- endcomment -%}
+{{ site.data.pricing.packs[0].price }} {% for c in site.data.pricing.currencies %}{{ c.label }}{% if forloop.last %}{% elsif forloop.rindex == 2 %} or {% else %}, {% endif %}{% endfor -%}

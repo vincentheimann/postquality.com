@@ -134,7 +134,7 @@ permalink: /docs/features/
 
 <section class="section tint closing" aria-labelledby="closing-h">
   <div class="wrap">
-    <h2 id="closing-h">Pro from 49 a year</h2>
+    <h2 id="closing-h">Pro from {% include price-from.html %} a year</h2>
     <ul class="features closing-ticks" role="list">
       <li><svg class="icon icon-check" aria-hidden="true" focusable="false"><use href="#i-check"/></svg><span>14-day money-back guarantee</span></li>
       <li><svg class="icon icon-check" aria-hidden="true" focusable="false"><use href="#i-check"/></svg><span>Cancel any time</span></li>
