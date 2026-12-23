@@ -7,7 +7,7 @@ permalink: /docs/features/
 <div class="page-head">
   <div class="wrap">
     <h1>What PostQuality Content Review Manager does, and what Pro adds</h1>
-    <p class="section-lead">The free plugin scores your posts and tells you what to fix. Pro helps you fix them, and keeps checking.</p>
+    <p class="section-lead">The free plugin shows you the edits that matter most in each post, with a score to follow it. Pro helps you make them, and can review on a schedule.</p>
   </div>
 </div>
 
@@ -15,7 +15,7 @@ permalink: /docs/features/
   <div class="wrap pillars">
     <div>
       <p class="kicker">Free</p>
-      <h2 id="free-h">Know what to fix</h2>
+      <h2 id="free-h">See what would make a post stronger</h2>
       <ul class="features" role="list">
         <li id="review"><svg class="icon icon-check" aria-hidden="true" focusable="false"><use href="#i-check"/></svg><span><strong>Review:</strong> a score on four pillars and the top edits to make.</span></li>
         <li id="takeaways"><svg class="icon icon-check" aria-hidden="true" focusable="false"><use href="#i-check"/></svg><span><strong>Takeaways:</strong> the post's main points as a list, put into the post with Insert into Post.</span></li>
@@ -55,7 +55,7 @@ permalink: /docs/features/
   <div class="wrap pillars">
     <div>
       <p class="kicker"><a class="chip chip-link" href="{{ "/pricing/" | relative_url }}">Pro</a></p>
-      <h2 id="checks-h">Check what a review does not</h2>
+      <h2 id="checks-h">Go further than a review</h2>
       <p>Sources finds the post's factual claims and checks whether each has a source, needs one or should be worded more cautiously.</p>
     </div>
     <div id="sources">{% include screenshot.html src="feature-sources" width="1440" height="1428" alt="A post's Sources tab: Needs revision, score 55; 3 claims, 1 sourced, 0 unsourced critical, 1 unsourced moderate, verdict needs sources; two claims without a source, one moderate and one low, each with its issue and a suggestion; three rewritten sources; buttons Insert into Post and Re-run Sources." caption="The Sources tab. Demo posts, fictional scores." %}</div>
@@ -71,7 +71,7 @@ permalink: /docs/features/
           </div>
           <div id="audit">
           <p>Audit runs a review, a Takeaways check, a Sources check and an SEO check of the post in one run.</p>
-          {% include screenshot.html src="feature-audit" width="1440" height="1244" alt="A post's Audit tab: Needs revision, score 58; its review part with bars for the four pillars, overall score 58 and three top edits; its takeaways part: Block found, Position correct and Count ok fail, Count is 0, Items are specific passes, and one issue, the post has no Key Takeaways block." caption="The Audit tab, its review and takeaways parts. Demo posts, fictional scores." %}
+          {% include screenshot.html src="feature-audit" width="1440" height="1244" alt="A post's Audit tab: Needs revision, score 58; its review part with bars for the four pillars, overall score 58 and three top edits; its takeaways part: Block found, Position correct and Count ok are not met, Count is 0, Items are specific is met, and one issue: the post has no Key Takeaways block." caption="The Audit tab, its review and takeaways parts. Demo posts, fictional scores." %}
           </div>
           <p class="how-ref"><a href="{{ "/docs/#ref-sources" | relative_url }}">Sources, SEO and Audit in the documentation</a></p>
         </div>
@@ -84,7 +84,7 @@ permalink: /docs/features/
   <div class="wrap pillars">
     <div>
       <p class="kicker"><a class="chip chip-link" href="{{ "/pricing/" | relative_url }}">Pro</a></p>
-      <h2 id="automation-h">Keep the whole blog in shape</h2>
+      <h2 id="automation-h">Give older posts a fresh review</h2>
       <p><strong>Automated Reviews (Cron)</strong> runs Review, SEO or Audit daily or weekly on a batch of posts.</p>
     </div>
     {% include screenshot.html src="feature-automation" width="1440" height="1366" phone="feature-automation-phone" phone_width="772" phone_height="1690" alt="Settings, Automation tab: Automated Reviews (Cron) enabled, Frequency Weekly, Batch Size 5, Command Review, Min Score Threshold 70, Max Result Age 90 days." caption="Settings, Automation. Demo site." %}
