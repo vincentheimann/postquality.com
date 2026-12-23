@@ -69,9 +69,9 @@ The guide then runs your first review.
 
 ## Using it {#using-it}
 
-- **Post Reviews** lists every post with its latest score and status. Click Review to score a post, or select several and review them together.
+- **Post Reviews** lists every post with its latest score and status. Click Review to score a post, or select several and review them together: they start one every 10 seconds, so your AI provider is not asked for all of them at once. Keep the page open until all are requested. A post's Details has **Delete results**, which deletes every stored result of that post for good, after a confirmation; the post itself is not changed.
 - **Dashboard** shows the posts to fix next, the average score and the trend.
-- **Could not complete** marks a post whose latest review could not complete: it has its own chip in Post Reviews and tile on the Dashboard, leads Fix next, and shows the AI provider's reason in its Details and History.
+- **Could not complete** marks a post whose latest review could not complete: it has its own chip in Post Reviews and tile on the Dashboard, leads Fix next, and shows the AI provider's reason in its Details and History. When Claude's answer is cut off, declined, empty or unreadable, the result says which, in one plain sentence, and nothing is saved. This needs workflow version 12: use **Update workflow** on the n8n Workflow page, or re-import the workflow if you set it up by hand.
 - **Insert into Post** puts the suggested Takeaways, or Sources (Pro), into the post with one click, as a plain list or (Pro) in a pattern you design in Appearance → Patterns.
 - **Automated Reviews** (Pro) scores posts on a schedule, by age and score.
 - **Roles** (Pro) sets what each WordPress role can do in the plugin.
@@ -85,7 +85,9 @@ What each part of PostQuality Content Review Manager does: the commands you run 
 
 ### Review {#ref-review}
 
-A score on four pillars, Structure, Readability, Engagement and Credibility, and the top edits to make. Its status follows the score: Ready to ship from 71, Needs revision from 41 to 70, Major revision at 40 or below.
+**What would make this post stronger** comes first: the top edits to make. Then the **Score**: a score on four pillars, Structure, Readability, Engagement and Credibility, to follow the post over time. Its status follows the score: Ready to ship from 71, Needs revision from 41 to 70, Major revision at 40 or below.
+
+You can also run Review on a draft, from the PostQuality box in the post editor, before publishing: only Review runs on a draft, and nothing about the draft changes. When an agent read only the beginning of a long post, its result says so in one sentence.
 
 [See it on the Features page]({{ "/docs/features/#review" | relative_url }})
 
@@ -115,7 +117,7 @@ A review, a Takeaways check, a Sources check and an SEO check of the post in one
 
 ### Rewrite {{ pro }} {#ref-rewrite}
 
-Rewrites the post to improve its structure, readability and engagement while keeping its meaning, in line with your Blog Profile and Editorial Standards, and writes a new excerpt. The post is saved with the status Pending Review and the original stays in its revisions. Rewrite needs Application Passwords on your site; they are usually off when the site does not run on HTTPS.
+Rewrites the post to improve its structure, readability and engagement while keeping its meaning, in line with your Blog Profile and Editorial Standards, and writes a new excerpt. Rewrite replaces the post's text and excerpt and sets it to Pending Review: a published post goes offline until you publish it again. The original stays in its revisions. Rewrite needs Application Passwords on your site; they are usually off when the site does not run on HTTPS. Rewrite reads up to 20,000 characters of the post, formatting included: on a longer post it refuses, sends nothing and leaves the post unchanged, while Review and the other agents still run on it.
 
 [See it on the Features page]({{ "/docs/features/#rewrite" | relative_url }})
 
@@ -139,7 +141,7 @@ Your plan, and the n8n webhook address and token, which live on the n8n Workflow
 
 ### AI {#ref-ai}
 
-The **Default Model** every agent uses, and your **Blog Profile** and **Editorial Standards**: a preset, or your own text under Custom, sent with your commands so reviews and rewrites fit your site. A table shows what each agent sends; a change applies on the next command, with no n8n re-import.
+The **Default Model** every agent uses (Claude Opus 5.6 and Claude Sonnet 5.6 are listed under Current models, the earlier ones under Earlier models, and the default stays Claude Sonnet 5.5), and your **Blog Profile** and **Editorial Standards**: a preset, or your own text under Custom, sent with your commands so reviews and rewrites fit your site. A table shows what each agent sends; a change applies on the next command, with no n8n re-import.
 
 {% include screenshot.html src="feature-ai" width="1440" height="1712" alt="Settings, AI tab: AI Model with the Default Model Claude Sonnet 5.5, best quality/cost balance at $2 / $10 per million tokens; AI Prompts & Context with the Agnostic Scoring Framework note and the Blog Profile set to Technical / IT Blog, its preset text shown below." caption="Settings, AI: the model and the Blog Profile. Demo site." %}
 
@@ -151,7 +153,7 @@ For each agent: a different **Model**, its **Reasoning Effort** or **Temperature
 
 ### Automation {{ pro }} {#ref-automation}
 
-**Automated Reviews (Cron)** runs Review, SEO or Audit daily or weekly on a batch of posts, picked by their latest result from that agent: none yet, a score below the **Min Score Threshold**, or older than the **Max Result Age (days)**. Scheduled reviews do not count toward the monthly quota.
+**Automated Reviews (Cron)** runs Review, SEO or Audit daily or weekly on a batch of posts, picked by their latest result from that agent: none yet, a score below the **Min Score Threshold**, or older than the **Max Result Age (days)**. Scheduled reviews do not count toward the monthly quota, and the posts of one batch start one every 10 seconds.
 
 {% include screenshot.html src="feature-automation" width="1440" height="1366" phone="feature-automation-phone" phone_width="772" phone_height="1690" alt="Settings, Automation tab: Automated Reviews (Cron) enabled, Frequency Weekly, Batch Size 5, Command Review, Min Score Threshold 70, Max Result Age 90 days." caption="Settings, Automation. Demo site." %}
 

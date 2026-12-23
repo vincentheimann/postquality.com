@@ -17,7 +17,7 @@ permalink: /docs/features/
       <p class="kicker">Free</p>
       <h2 id="free-h">See what would make a post stronger</h2>
       <ul class="features" role="list">
-        <li id="review"><svg class="icon icon-check" aria-hidden="true" focusable="false"><use href="#i-check"/></svg><span><strong>Review:</strong> a score on four pillars and the top edits to make.</span></li>
+        <li id="review"><svg class="icon icon-check" aria-hidden="true" focusable="false"><use href="#i-check"/></svg><span><strong>Review:</strong> the top edits to make, then a score on four pillars to follow the post over time.</span></li>
         <li id="takeaways"><svg class="icon icon-check" aria-hidden="true" focusable="false"><use href="#i-check"/></svg><span><strong>Takeaways:</strong> the post's main points as a list, put into the post with Insert into Post.</span></li>
       </ul>
       <p class="pillars-note">The Dashboard shows the posts to fix next.</p>
@@ -43,7 +43,7 @@ permalink: /docs/features/
       <details class="faq">
         <summary>How it works</summary>
         <div class="faq-a">
-          <p>The post is saved with the status Pending Review and the original stays in its revisions. Rewrite needs Application Passwords on your site; they are usually off when the site does not run on HTTPS.</p>
+          <p>Rewrite replaces the post's text and excerpt and sets it to Pending Review: a published post goes offline until you publish it again. The original stays in its revisions. Rewrite needs Application Passwords on your site; they are usually off when the site does not run on HTTPS.</p>
           <p class="how-ref"><a href="{{ "/docs/#ref-rewrite" | relative_url }}">Rewrite in the documentation</a></p>
         </div>
       </details>
