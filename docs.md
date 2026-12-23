@@ -69,10 +69,11 @@ The guide then runs your first review.
 
 ## Using it {#using-it}
 
-- **Post Reviews** lists every post with its latest score and status. Click Review to score a post, or select several and review them together: they start one every 10 seconds, so your AI provider is not asked for all of them at once. Keep the page open until all are requested. On a blog with many posts, click an author's name under a post's title to list only that author's posts, and use the **Updated** select (Last 30 days, Last 12 months, More than 12 months ago) to list posts by the date the Updated column shows. A post's Details has **Delete results**, which deletes every stored result of that post for good, after a confirmation; the post itself is not changed.
-- **Dashboard** shows the posts to fix next, the average score and the trend.
+- **Post Reviews** lists every post with its latest score and status. Click Review to score a post, or select several and review them together: they start one every 10 seconds, so your AI provider is not asked for all of them at once. Keep the page open until all are requested. On a blog with many posts, click an author's name under a post's title to list only that author's posts, and use the **Updated** select (Last 30 days, Last 12 months, More than 12 months ago) to list posts by the date the Updated column shows. A post's Details has **Delete results**, which deletes every stored result of that post for good, after a confirmation; the post itself is not changed. Choose 20, 50 or 100 posts per page with **Posts per page**, and show or hide Score, Yoast SEO, Status, Agents run, Updated, Last reviewed and Published in the **Columns** menu; **Reset columns** brings the default back. Your choices are kept for you alone.
+- **Dashboard** shows the posts to fix next, the average score and the trend. On a blog with several authors it also shows **Your posts**: up to five of your own reviewed posts, each with the next step its latest review suggests. Everyone sees only their own posts there, and it costs no new review.
 - **Could not complete** marks a post whose latest review could not complete: it has its own chip in Post Reviews and tile on the Dashboard, leads Fix next, and shows the AI provider's reason in its Details and History. When Claude's answer is cut off, declined, empty or unreadable, the result says which, in one plain sentence, and nothing is saved. This needs workflow version 12: use **Update workflow** on the n8n Workflow page, or re-import the workflow if you set it up by hand. When your AI provider answers "too many requests", the result says its rate limit was reached, that nothing was saved, and to run the command again in a few minutes.
 - **Insert into Post** puts the suggested Takeaways, or Sources (Pro), into the post with one click, as a plain list or (Pro) in a pattern you design in Appearance → Patterns.
+- **Categories** (Pro) proposes categories for your published posts, from names you give each category. [Read how](#ref-categories).
 - **Automated Reviews** (Pro) scores posts on a schedule, by age and score.
 - **Roles** (Pro) sets what each WordPress role can do in the plugin.
 - [Features]({{ "/docs/features/" | relative_url }}) shows what Pro adds, with a picture of each.
@@ -137,11 +138,13 @@ Insert into Post also puts the suggested sources at the end of the post, and can
 
 Your plan, and the n8n webhook address and token, which live on the n8n Workflow page. Add a **Notification URL**, such as a chat webhook, and the workflow posts a short report there each time a command finishes.
 
+When a small fix to the workflow is available that needs no re-import, the n8n Workflow page adds a line: A newer revision of the workflow is available. It is optional: every command keeps working without it. Nothing changes in n8n until you click **Update workflow** (or, when the plugin has no working n8n API key, enter one, or download the workflow in Set up by hand and import it again).
+
 {% include screenshot.html src="feature-connection" width="1440" height="1124" phone="feature-connection-phone" phone_width="772" phone_height="1454" alt="Settings, Connection tab: License, Current plan: Pro, everything unlocked; n8n Connection with a placeholder n8n Webhook URL and a link to the n8n Workflow page for the Webhook Token; an empty Notification URL field." caption="Settings, Connection, on Pro. Demo site." %}
 
 ### AI {#ref-ai}
 
-The **Default Model** every agent uses (Claude Opus 5.6 and Claude Sonnet 5.6 are listed under Current models, the earlier ones under Earlier models, and the default stays Claude Sonnet 5.5), and your **Blog Profile** and **Editorial Standards**: a preset, or your own text under Custom, sent with your commands so reviews and rewrites fit your site. A table shows what each agent sends; a change applies on the next command, with no n8n re-import.
+The **Default Model** every agent uses (Claude Fable 5.2, Claude Opus 5.6, Claude Sonnet 5.6 and Claude Haiku 5.5 are listed under Current models, the earlier ones under Earlier models, and the default stays Claude Sonnet 5.5), and your **Blog Profile** and **Editorial Standards**: a preset, or your own text under Custom, sent with your commands so reviews and rewrites fit your site. A table shows what each agent sends; a change applies on the next command, with no n8n re-import.
 
 {% include screenshot.html src="feature-ai" width="1440" height="1712" alt="Settings, AI tab: AI Model with the Default Model Claude Sonnet 5.5, best quality/cost balance at $2 / $10 per million tokens; AI Prompts & Context with the Agnostic Scoring Framework note and the Blog Profile set to Technical / IT Blog, its preset text shown below." caption="Settings, AI: the model and the Blog Profile. Demo site." %}
 
@@ -163,11 +166,19 @@ The **Monthly Quota**: how many manual AI actions each Author may run a month, 2
 
 {% include screenshot.html src="feature-usage" width="1440" height="540" phone="feature-usage-phone" phone_width="772" phone_height="724" alt="Settings, Usage & Limits tab: Monthly Quota, AI Actions per User 20." caption="Settings, Usage & Limits. Demo site." %}
 
+### Categories {{ pro }} {#ref-categories}
+
+Give a category the names that point to it: in Posts → Categories, edit a category and write its names, one per line. The **Categories** page under PostQuality then runs a pass with **Run the Categories pass**: it reads your published posts and lists, for each post, the **Proposed category** it lacks, the **Names found** and a **Reason**. The pass runs on your site, uses no AI and sends nothing anywhere, so it costs nothing. It only proposes: no post, category or relationship changes, and you decide, in the post, what to add.
+
 ### Roles {{ pro }} {#ref-roles}
 
 What each WordPress role can do in the plugin: **View reviews**, **Run Review and Key Takeaways**, **Run paid agents**, **Manage agents** and **Manage settings**, applied to every user with that role. Roles that run the whole site, such as Administrator, keep everything, and a role with **Run paid agents** is not subject to the monthly quota.
 
 {% include screenshot.html src="feature-roles" width="1440" height="1014" alt="Settings, Roles tab: a table of roles by View reviews, Run Review and Key Takeaways, Run paid agents, Manage agents and Manage settings; Administrator has every box ticked and locked, Editor all but Manage settings, Author the first two, Contributor View reviews only, Subscriber none." caption="Settings, Roles. Demo site." %}
+
+### Danger Zone {#ref-danger-zone}
+
+The last Settings tab, for Administrators only, lets you start over without deleting the plugin. **Delete all reviews** empties the table of review results; settings, the n8n connection and the quota counters stay. **Reset settings** writes the default settings; the webhook token and the n8n Webhook URL stay, so the connection keeps working, and the setup guide starts again. **Delete all plugin data** removes everything the plugin stores, as deleting it would, then sets it up again, as after a fresh activation: the webhook token changes, so set n8n up again for its workflow to be accepted. Your posts and their content, Freemius's own record and your license stay. Anything in n8n stays too, unless you tick **Also remove the workflow and credentials the plugin created in n8n**. The two actions that cannot be undone ask you to type your site's address first, and you can download the reviews as a file before you delete them.
 
 ## Upgrade to Pro {#upgrade-to-pro}
 
