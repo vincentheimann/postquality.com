@@ -37,7 +37,7 @@ PostQuality runs its reviews in an n8n you host yourself, on a server your site 
 
 <div class="install">
 <a class="btn btn-primary-light" href="{{ site.wporg_url }}" aria-describedby="install-note">Install from WordPress.org</a>
-<p class="version-line">Version {{ site.version }}, updated {{ site.version_date }}, tested up to WordPress {{ site.tested_up_to }} · <a href="{{ site.changelog_url }}">What's new →</a></p>
+<p class="version-line"><a href="{{ site.releases_url }}">What's new →</a></p>
 <p class="install-note" id="install-note">Opens the plugin's WordPress.org page.</p>
 </div>
 
